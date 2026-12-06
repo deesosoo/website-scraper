@@ -170,7 +170,7 @@ output/learn.arm.com/
 └── Insights/<Area>.md                             overview and every question and answer
 ```
 
-- **Learning paths** go in `<Category>/<Subject>/`, using the subject filter shown on each category page. Each file starts with its category, subject and skill level. The site lists some paths under more than one category (a Cross-Platform path may also appear under Laptops and Desktops). Those are downloaded once and copied into each folder where the site shows them.
+- **Learning paths** go in `<Category>/<Subject>/`, using the subject filter shown on each category page. Each file starts with its category, subject and skill level. The site lists some paths under more than one category (a Cross-Platform path may also appear under Laptops and Desktops). Each of those is saved once, in the category its URL belongs to. `_Index.md` still lists every category's paths as the site shows them, and entries saved elsewhere say where (for example *saved under Cross-Platform / AI-ML*). Add `--copy-cross-listed` if you'd rather have a copy in every folder where the site shows the path.
 - **Install guides** are one flat A–Z list on the site, so they're one flat folder here.
 - **Courses**: each module is one file, with its numbered sections (1.1, 1.2, …) and every lesson.
 - **Insights**: one file per area (ExecuTorch, SME, SVE), with one heading per question.
@@ -181,6 +181,7 @@ Options:
 - `--only paths guides courses insights` runs just those sections.
 - `--limit N` saves only the first N items of each section, which is useful for a quick test.
 - `--workers N` sets how many pages are fetched at once. The default is 4.
+- `--copy-cross-listed` saves a copy of each learning path in every category that lists it, instead of one copy.
 - `--overwrite` replaces files that already exist. Without it, existing files are skipped, so you can stop the script and run it again to carry on.
 
 A full run fetches about 3,000 pages, so start it and leave it running.

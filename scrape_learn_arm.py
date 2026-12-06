@@ -2,7 +2,7 @@
 
 Usage:
     python scrape_learn_arm.py OUTPUT_DIR [--only paths guides courses insights]
-                               [--limit N] [--workers 4] [--overwrite]
+                               [--limit N] [--workers 4] [--overwrite] [--copy-cross-listed]
 
 Output:
     Learning Paths/<Category>/<Subject>/<Title>.md   every chapter merged into one file
@@ -12,8 +12,10 @@ Output:
     Insights/<Area>.md                               overview + every question and answer
 
 The site lists some learning paths under more than one category (a Cross-Platform
-path also shows up under Laptops and Desktops, for example). Those are fetched once
-and copied into every category/subject folder where the site shows them.
+path also shows up under Laptops and Desktops, for example). Each path is saved once,
+in the category its URL belongs to. _Index.md still lists every category's paths as
+the site shows them, pointing cross-listed ones to that single copy. Use
+--copy-cross-listed to put a copy in every category/subject folder instead.
 
 --limit N  scrapes only the first N items of each section (handy for a quick test).
 Files that already exist are skipped unless --overwrite is given.
@@ -161,26 +163,35 @@ def learning_paths():
     print(f"{len(cards)} listings, {len(home)} unique learning paths", flush=True)
     run(jobs, "learning paths")
 
-    copied = 0
-    for c in cards:
-        src = home[c["url"]]["path"]
-        if c["path"] != src and os.path.exists(src) and not exists(c["path"]):
-            os.makedirs(os.path.dirname(c["path"]), exist_ok=True)
-            shutil.copyfile(src, c["path"])
-            copied += 1
-    print(f"== copied {copied} cross-listed paths into their other categories\n", flush=True)
+    if ARGS.copy_cross_listed:
+        copied = 0
+        for c in cards:
+            src = home[c["url"]]["path"]
+            if c["path"] != src and os.path.exists(src) and not exists(c["path"]):
+                os.makedirs(os.path.dirname(c["path"]), exist_ok=True)
+                shutil.copyfile(src, c["path"])
+                copied += 1
+        print(f"== copied {copied} cross-listed paths into their other categories\n", flush=True)
 
+    # Index: every category lists what the site shows there. Without copies, cross-listed
+    # entries link to the single saved file and say where it is.
     index = collections.defaultdict(lambda: collections.defaultdict(list))
     for c in cards:
-        if os.path.exists(c["path"]):
-            index[c["category"]][c["subject"]].append((c["title"], os.path.relpath(c["path"], root_dir).replace("\\", "/")))
+        target = c if ARGS.copy_cross_listed else home[c["url"]]
+        if os.path.exists(target["path"]):
+            note = "" if target is c else f" _(saved under {target['category']} / {target['subject']})_"
+            index[c["category"]][c["subject"]].append(
+                (c["title"], os.path.relpath(target["path"], root_dir).replace("\\", "/"), note))
     lines = [f"# Learning Paths\n\nSource: {BASE}/learning-paths/\n",
-             "Paths listed under more than one category appear in each of those folders, as on the site.\n"]
+             "Paths listed under more than one category appear in each of those folders, as on the site.\n"
+             if ARGS.copy_cross_listed else
+             "Each path is saved once, in the category its URL belongs to. Every category lists all the paths "
+             "the site shows under it; those saved in another category say where to find them.\n"]
     for cat, _ in CATEGORIES:
         subs = index[cat]
         lines.append(f"## {cat} ({sum(map(len, subs.values()))})\n")
         for subj, items in sorted(subs.items(), key=lambda kv: -len(kv[1])):
-            lines += [f"### {subj} ({len(items)})\n"] + [f"- [{t}](<{p}>)" for t, p in sorted(items)] + [""]
+            lines += [f"### {subj} ({len(items)})\n"] + [f"- [{t}](<{p}>){n}" for t, p, n in sorted(items)] + [""]
     write(os.path.join(root_dir, "_Index.md"), "\n".join(lines))
 
 
@@ -298,6 +309,8 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="only the first N items per section (for testing)")
     ap.add_argument("--workers", type=int, default=4, help="pages fetched in parallel (default 4)")
     ap.add_argument("--overwrite", action="store_true", help="replace files that already exist")
+    ap.add_argument("--copy-cross-listed", action="store_true",
+                    help="save a copy of each learning path in every category that lists it (default: one copy)")
     ARGS = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles choke on titles like "μ"
     for name in ARGS.only:
