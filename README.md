@@ -1,4 +1,4 @@
-# Arm AI Portal scraper
+# Website scraper
 
 Saves the learning resources listed on the [Arm AI Portal "Code" page](https://developer.arm.com/ai/code) as Markdown files you can read offline: one file per item, named after its title.
 
