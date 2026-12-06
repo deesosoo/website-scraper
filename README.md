@@ -1,8 +1,18 @@
 # Website scraper
 
-Saves the learning resources listed on the [Arm AI Portal "Code" page](https://developer.arm.com/ai/code) as Markdown files you can read offline: one file per item, named after its title.
+Turns websites into clean Markdown files you can read offline. It handles multi-page tutorials, GitHub and GitLab READMEs and docs, and Jupyter notebooks. It also has browser-console helpers for sites that block automated access. Each item becomes one Markdown file, named after its title.
 
-| Portal type | Script | Where the content comes from |
+- Multi-page guides are merged into one file, in chapter order.
+- Code blocks keep their language, and relative links and images become full URLs.
+- From GitHub, it saves a repository's README, a file list and the README of each subfolder.
+- Jupyter notebooks become Markdown, with text cells as prose and code cells as code blocks.
+- The output is a folder of `.md` files that work in any editor, in Obsidian, or as input to an LLM.
+
+## Supported sources
+
+The scripts are currently set up for the [Arm AI Portal "Code" page](https://developer.arm.com/ai/code) and the sites it links to. The page selectors are listed under [Notes](#notes) if you want to adapt the scripts to another site.
+
+| Content type | Script | Where the content comes from |
 | --- | --- | --- |
 | Learning paths (93) | `scrape_learning_paths.py` | learn.arm.com: every chapter of the path, merged into one file |
 | Code examples (28) | `scrape_code_examples.py` | The linked GitHub or GitLab repository: README / doc / notebook and a file list |
@@ -119,6 +129,6 @@ data/code_examples.tsv             URL list (December 2026)
 
 ## Notes
 
-- The scrapers depend on the current page layout. If Arm redesigns learn.arm.com or the portal, the HTML selectors in `scrape_learning_paths.py` (`lg:c-col-9`, `left-nav-pane`) or in the browser snippets may need updating.
+- To use the scrapers on another site, or after a site redesign, update the HTML selectors in `scrape_learning_paths.py`: `lg:c-col-9` for the page content and `left-nav-pane` for the chapter menu. The card selectors in the browser snippets may need the same. The GitHub, GitLab and notebook handling in `common.py` works for any repository.
 - The scripts pause briefly between requests. Please keep them polite.
 - The scraped content belongs to Arm and the respective repository owners and is covered by their licences. This repo contains only the tooling.
