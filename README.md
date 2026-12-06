@@ -17,6 +17,7 @@ The scripts are currently set up for the [Arm AI Portal "Code" page](https://dev
 | Learning paths (93) | `scrape_learning_paths.py` | learn.arm.com: every chapter of the path, merged into one file |
 | Code examples (28) | `scrape_code_examples.py` | The linked GitHub or GitLab repository: README / doc / notebook and a file list |
 | Containerized examples (4) | `build_containerized_examples.py` | The portal page (overview, compatible models, `topo clone` command) and the GitHub README |
+| Documentation (4) | `convert_arm_doc.py`, `page_to_markdown.py` | Multi-page Arm guides from support.arm.com, merged into one file in contents order, plus single pages such as blog posts and product pages |
 
 ## Requirements
 
@@ -27,7 +28,7 @@ The scripts are currently set up for the [Arm AI Portal "Code" page](https://dev
 
 ## Why some steps run in your browser
 
-`developer.arm.com` and `gitlab.arm.com` use bot protection that blocks scripts. `learn.arm.com`, GitHub and raw GitHub files don't. For the protected sites, the `browser/` folder has small snippets that you paste into the DevTools console (F12 → Console) while viewing the page. Each snippet downloads a file that the Python scripts then read. The snippets only read pages you already have open; they don't try to get around the protection.
+`developer.arm.com`, `support.arm.com` and `gitlab.arm.com` use bot protection that blocks scripts. `learn.arm.com`, GitHub and raw GitHub files don't. For the protected sites, the `browser/` folder has small snippets that you paste into the DevTools console (F12 → Console) while viewing the page. Each snippet downloads a file that the Python scripts then read. The snippets only read pages you already have open; they don't try to get around the protection.
 
 ## Quick start
 
@@ -102,13 +103,48 @@ For each example, the file has the portal description, the source link, and then
 
 Each file has the overview, the compatible models (target device, task, size, format and description), the `topo clone` command for the portal's default model, and the repository's file list and README.
 
+### 5. Documentation
+
+The documentation entries are listed in [`data/documentation.tsv`](data/documentation.tsv). They come in two kinds.
+
+**Multi-page Arm guides (browser + Python)**, such as the RenderDoc user guide and the SME Programmer's Guide on support.arm.com:
+
+1. Open the guide's first page, for example <https://support.arm.com/documentation/109246/0101>.
+2. Paste [`browser/crawl_arm_docs.js`](browser/crawl_arm_docs.js) into the console. It clicks through every entry in the guide's contents, including sub-chapters that only appear once their parent is open. Each page is saved in the tab's session storage as soon as it is captured.
+3. The site sometimes reloads the whole page between chapters, which stops the script. If that happens, wait for the page to load and paste the script again: it carries on from where it stopped. To start a guide over, run `sessionStorage.clear()` in the console first.
+4. When every page has been captured, it downloads `arm_doc.json`, with the pages in contents order. Convert it:
+
+   ```bash
+   python convert_arm_doc.py arm_doc.json "output/Documentation/SME Programmer's Guide.md" --title "SME Programmer's Guide"
+   ```
+
+   Chapter headings are nested by how deep each page sits in the guide, and each page ends with its source URL. Images use their permanent links on Arm's site, and Note boxes stay as quotes.
+
+**Single pages**, such as a blog post or a product page:
+
+```bash
+# A normal page, fetched directly
+python page_to_markdown.py https://pytorch.org/blog/pt-executorch-ethos-u85/ "output/Documentation/Getting started with PyTorch, ExecuTorch, and Ethos-U85.md" --selector .content-inner
+
+# A page that blocks scripts: save it first with browser/save_page.js, which downloads page.json
+python page_to_markdown.py page.json "output/Documentation/ML SDK for Vulkan.md" --readme https://github.com/arm/ai-ml-sdk-for-vulkan --link-list
+```
+
+`page_to_markdown.py` options:
+
+- `--selector` picks the element that holds the main content. Without it, the script tries common containers such as `article` and `main`.
+- `--title` and `--description` set the heading and the one-line summary.
+- `--readme` adds a GitHub repository's README.
+- `--link-list` adds every link on the page. This helps when cards on the page hide their URLs.
+
 ## Output
 
 ```
 output/
 ├── Learning Paths/           # one .md per learning path
 ├── Code Examples/            # one .md per code example
-└── Containerized Examples/   # one .md per containerized example
+├── Containerized Examples/   # one .md per containerized example
+└── Documentation/            # one .md per guide or page
 ```
 
 Characters that aren't allowed in file names, such as `:`, are replaced with `-`.
@@ -116,15 +152,20 @@ Characters that aren't allowed in file names, such as `:`, are replaced with `-`
 ## Files
 
 ```
-common.py                          shared helpers: HTTP, GitHub API, notebook to Markdown, link fixing
+common.py                          shared helpers: HTTP, GitHub API, HTML and notebook to Markdown, link fixing
 scrape_learning_paths.py           learning paths -> Markdown
 scrape_code_examples.py            code examples -> Markdown
 build_containerized_examples.py    containerized examples -> Markdown
+convert_arm_doc.py                 captured multi-page Arm guide -> one Markdown file
+page_to_markdown.py                single web page (URL or page.json) -> Markdown
 browser/collect_listing.js         export a portal listing to TSV
 browser/fetch_gitlab_docs.js       export GitLab docs to JSON
 browser/extract_containerized_example.js   capture a containerized example page to JSON
+browser/crawl_arm_docs.js          capture every page of an Arm guide to JSON (resumable)
+browser/save_page.js               save the current page's main content to JSON
 data/learning_paths.tsv            URL list (December 2026)
 data/code_examples.tsv             URL list (December 2026)
+data/documentation.tsv             URL list (December 2026)
 ```
 
 ## Notes

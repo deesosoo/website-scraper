@@ -46,6 +46,63 @@ def github_api(path):
     return json.loads(http_get("https://api.github.com/" + path))
 
 
+def html_to_markdown(html, base_url, drop="script, style, button, nav"):
+    """Convert an HTML fragment to Markdown.
+
+    Makes links and images absolute, keeps code blocks intact (with their
+    language when tagged `language-xxx`) and removes elements matching `drop`.
+    """
+    import textwrap
+    import bs4
+    from markdownify import markdownify
+
+    soup = bs4.BeautifulSoup(html, "html.parser")
+    for t in soup.select(drop):
+        t.decompose()
+    for img in soup.find_all("img"):
+        src = img.get("data-src") or img.get("src")
+        if src:
+            img["src"] = urljoin(base_url, src)
+    for a in soup.find_all("a"):
+        if a.get("href"):
+            a["href"] = urljoin(base_url, a["href"])
+
+    blocks = []  # swap code blocks for placeholders so markdownify can't mangle them
+    for pre in soup.find_all("pre"):
+        code = pre.find("code")
+        lang = next((c[9:] for c in ((code.get("class") if code else None) or []) if c.startswith("language-")), "")
+        pre.replace_with(bs4.BeautifulSoup(f"<p>CODEBLOCKX{len(blocks)}X</p>", "html.parser"))
+        blocks.append(("" if lang in ("undefined", "none", "text") else lang, pre.get_text()))
+
+    md = markdownify(str(soup), heading_style="ATX", bullets="-")
+
+    def restore(m):
+        lang, body = blocks[int(m.group(1))]
+        lines = [l.rstrip() for l in body.split("\n")]
+        while lines and not lines[0].strip():
+            lines.pop(0)
+        while lines and not lines[-1].strip():
+            lines.pop()
+        return "\n```%s\n%s\n```\n" % (lang, textwrap.dedent("\n".join(lines)))
+
+    md = re.sub(r"CODEBLOCKX(\d+)X", restore, md)
+    md = re.sub(r"[ \t]+\n", "\n", md)
+    return re.sub(r"\n{3,}", "\n\n", md).strip()
+
+
+def shift_headings(md, by):
+    """Demote every Markdown heading by `by` levels (capped at h6)."""
+    if by <= 0:
+        return md
+    return re.sub(r"^(#{1,6}) ", lambda m: "#" * min(6, len(m.group(1)) + by) + " ", md, flags=re.M)
+
+
+def headings_start_at(md, level):
+    """Shift headings so the highest-level heading in `md` becomes `level`."""
+    found = [len(h) for h in re.findall(r"^(#{1,6}) ", md, flags=re.M)]
+    return shift_headings(md, level - min(found)) if found and min(found) < level else md
+
+
 def safe_filename(name):
     """Make a title safe to use as a Windows/macOS/Linux file name."""
     return re.sub(r'[<>:"/\\|?*]', "-", name).strip().rstrip(".")
