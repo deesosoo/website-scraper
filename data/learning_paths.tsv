@@ -1,0 +1,93 @@
+Accelerate an OpenCV-based Android Application with KleidiCV	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/android_opencv_kleidicv/
+Accelerate Denoising, Background Blur and Low-Light Camera Effects with SME2	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/ai-camera-pipelines/
+Accelerate Generative AI workloads using KleidiAI	https://learn.arm.com/learning-paths/cross-platform/kleidiai-explainer/
+Accelerate LiteRT Models on Android with KleidiAI and SME2	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/litert-sme/
+Accelerate Matrix Multiplication Performance with SME2	https://learn.arm.com/learning-paths/cross-platform/multiplying-matrices-with-sme2/
+Accelerate multimodal Voice Assistant performance with KleidiAI and SME2	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/voice-assistant/
+Accelerate Natural Language Processing (NLP) models from Hugging Face on Arm servers	https://learn.arm.com/learning-paths/servers-and-cloud-computing/benchmark-nlp/
+Accelerate Whisper on Arm with Hugging Face Transformers	https://learn.arm.com/learning-paths/servers-and-cloud-computing/whisper/
+Add an LLM to your Android app with Arm's AI Chat library	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/android-ai-chat-lib/
+Analyze NFRU using Project Moku	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/nfru-cases-study/
+Arm Neural Technology Playbook - Evaluate	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/neural-graphics-playbook-evaluate/
+Build a customer support chatbot on Android with Llama and ExecuTorch	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/customer-support-chatbot-with-llama-and-executorch-on-arm-based-mobile-devices/
+Build a Hands-Free Selfie Android Application with MediaPipe	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/build-android-selfie-app-using-mediapipe-multimodality/
+Build a multimodal retail restocking assistant on Armv9 with MNN	https://learn.arm.com/learning-paths/cross-platform/multimodel_mnn_v9/
+Build a Privacy-First LLM Smart Home on Raspberry Pi 5	https://learn.arm.com/learning-paths/embedded-and-microcontrollers/raspberry-pi-smart-home/
+Build a RAG application using Zilliz Cloud on Arm servers	https://learn.arm.com/learning-paths/servers-and-cloud-computing/milvus-rag/
+Build a RAG pipeline on Arm-based NVIDIA DGX Spark	https://learn.arm.com/learning-paths/laptops-and-desktops/dgx_spark_rag/
+Build a Sentiment-Aware Voice Assistant with On-Device LLMs	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/voice-sentiment-analysis-with-llm/
+Build an Android chat app with Llama, KleidiAI, ExecuTorch, and XNNPACK	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/build-llama3-chat-android-app-using-executorch-and-xnnpack/
+Build an Android chat application with ONNX Runtime API	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/build-android-chat-app-using-onnxruntime/
+Build an edge AI Reachy Mini app with Raspberry Pi, MediaPipe, and MuJoCo	https://learn.arm.com/learning-paths/cross-platform/build-a-reachy-robot-app-on-pi/
+Build and run a letter recognition NN model on an STM32L4 Discovery board	https://learn.arm.com/learning-paths/embedded-and-microcontrollers/tflow_nn_stcube/
+Build and run an image classification NN model on an STM32L4 Discovery board	https://learn.arm.com/learning-paths/embedded-and-microcontrollers/img_nn_stcube/
+Build and run vLLM on Arm servers	https://learn.arm.com/learning-paths/servers-and-cloud-computing/vllm/
+Build computer vision pipelines with OpenCV on a Google Cloud C4A Axion VM	https://learn.arm.com/learning-paths/servers-and-cloud-computing/opencv-on-axion/
+Build RAG applications with LlamaIndex on a Google Cloud C4A virtual machine	https://learn.arm.com/learning-paths/servers-and-cloud-computing/llamaindex-rag-axion/
+Create a ChatGPT voice bot on a Raspberry Pi	https://learn.arm.com/learning-paths/embedded-and-microcontrollers/raspberry_pi_chatgpt_bot/
+Create and train a PyTorch model for digit classification using the MNIST dataset	https://learn.arm.com/learning-paths/cross-platform/pytorch-digit-classification-arch-training/
+Create Computer Vision Applications with OpenCV on Android Devices	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/android_opencv_camera/
+Deploy a Large Language Model (LLM) chatbot with llama.cpp using KleidiAI on Arm servers	https://learn.arm.com/learning-paths/servers-and-cloud-computing/llama-cpu/
+Deploy a LLM-based Vision Chatbot with PyTorch and Hugging Face Transformers on Google Axion processors	https://learn.arm.com/learning-paths/servers-and-cloud-computing/llama-vision/
+Deploy a RAG-based Chatbot with llama-cpp-python using KleidiAI on Google Axion processors	https://learn.arm.com/learning-paths/servers-and-cloud-computing/rag/
+Deploy an AI Agent on Arm with llama.cpp and llama-cpp-agent using KleidiAI	https://learn.arm.com/learning-paths/servers-and-cloud-computing/ai-agent-on-cpu/
+Deploy an MCP Server on Raspberry Pi 5 for AI agent interaction using OpenAI SDK	https://learn.arm.com/learning-paths/cross-platform/mcp-ai-agent/
+Deploy Arcee AFM-4.5B on Arm-based AWS Graviton4 with Llama.cpp	https://learn.arm.com/learning-paths/servers-and-cloud-computing/arcee-foundation-model-on-aws/
+Deploy Arcee AFM-4.5B on Arm-based Google Cloud Axion with Llama.cpp	https://learn.arm.com/learning-paths/servers-and-cloud-computing/arcee-foundation-model-on-gcp/
+Deploy DeepSeek-R1 on Arm Servers with llama.cpp	https://learn.arm.com/learning-paths/servers-and-cloud-computing/deepseek-cpu/
+Deploy ExecuTorch firmware on NXP FRDM i.MX 93 for Ethos-U65 acceleration	https://learn.arm.com/learning-paths/embedded-and-microcontrollers/observing-ethos-u-on-nxp/
+Deploy models with the Arm AI Portal	https://learn.arm.com/learning-paths/cross-platform/ai-portal-model-deployment/
+Deploy ModelScope FunASR Model on Arm Servers	https://learn.arm.com/learning-paths/servers-and-cloud-computing/funasr/
+Deploy optimized ML models with ONNX Runtime on Arm platforms	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/onnx/
+Deploy PaddlePaddle on Arm Cortex-M with Arm Virtual Hardware	https://learn.arm.com/learning-paths/embedded-and-microcontrollers/avh_ppocr/
+Deploy Phi-4-mini model with ONNX Runtime on Azure Cobalt 100	https://learn.arm.com/learning-paths/servers-and-cloud-computing/onnx/
+Deploy SqueezeNet 1.0 INT8 model with ONNX Runtime on Azure Cobalt 100	https://learn.arm.com/learning-paths/servers-and-cloud-computing/onnx-on-azure/
+Deploy TensorFlow on Google Cloud C4A (Arm-based Axion VMs)	https://learn.arm.com/learning-paths/servers-and-cloud-computing/tensorflow-gcp/
+Detect faces with OpenCV on Android Devices	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/android_opencv_facedetection/
+Discover and deploy AI models with the Arm AI Portal MCP server	https://learn.arm.com/learning-paths/servers-and-cloud-computing/ai-portal-mcp/
+Edge AI on Arm: PyTorch and ExecuTorch rock-paper-scissors	https://learn.arm.com/learning-paths/embedded-and-microcontrollers/training-inference-pytorch/
+Enable neural graphics using ML Extensions for Vulkan	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/vulkan-ml-sample/
+Enable Neural Super Sampling in Unreal Engine with ML Extensions	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/nss-unreal/
+Enable NFRU in Unreal Engine	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/nfru-unreal/
+Fine-tune neural graphics models using Model Gym	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/model-training-gym/
+Generate neural graphics datasets with Neural Graphics Data Capture in Unreal Engine	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/neural-graphics-data-capture-unreal/
+Get started with object detection using a Jetson Orin Nano	https://learn.arm.com/learning-paths/embedded-and-microcontrollers/jetson_object_detection/
+Introduction to TinyML on Arm using PyTorch and ExecuTorch	https://learn.arm.com/learning-paths/embedded-and-microcontrollers/introduction-to-tinyml-on-arm/
+Learn about function multiversioning	https://learn.arm.com/learning-paths/cross-platform/function-multiversioning/
+Learn how to run AI on Edge devices using Arduino Nano RP2040	https://learn.arm.com/learning-paths/embedded-and-microcontrollers/edge/
+Learn SVE and SME programming with SIMD Loops	https://learn.arm.com/learning-paths/cross-platform/simd-loops/
+Measure and accelerate the performance of Natural Language Processing (NLP) models from Hugging Face on Arm servers	https://learn.arm.com/learning-paths/servers-and-cloud-computing/benchmark-nlp/benchmark-nlp-hf/
+Perform Sentiment Analysis on X on Arm-based EKS clusters	https://learn.arm.com/learning-paths/servers-and-cloud-computing/sentiment-analysis-eks/
+Prepare models for neural graphics with Arm neural technology	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/preparing-models-for-nt/
+Profile the Performance of AI and ML Mobile Applications on Arm	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/profiling-ml-on-arm/
+Quantize neural upscaling models with ExecuTorch	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/quantize-neural-upscaling-models/
+Run a Computer Vision Model on a Himax Microcontroller	https://learn.arm.com/learning-paths/embedded-and-microcontrollers/yolo-on-himax/
+Run a Large Language Model (LLM) chatbot with llama.cpp using KleidiAI on Arm servers	https://learn.arm.com/learning-paths/servers-and-cloud-computing/llama-cpu/llama-chatbot/
+Run a Large Language Model (LLM) chatbot with PyTorch using KleidiAI on Arm servers	https://learn.arm.com/learning-paths/servers-and-cloud-computing/pytorch-llama/pytorch-llama/
+Run a Large Language Model (LLM) chatbot with PyTorch using KleidiAI on Arm servers	https://learn.arm.com/learning-paths/servers-and-cloud-computing/pytorch-llama/
+Run a local LLM chatbot on a Raspberry Pi 5	https://learn.arm.com/learning-paths/embedded-and-microcontrollers/llama-python-cpu/
+Run a Natural Language Processing (NLP) model from Hugging Face on Arm servers	https://learn.arm.com/learning-paths/servers-and-cloud-computing/nlp-hugging-face/
+Run an Arm AI Portal depth estimation model on Android	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/run-depth-anything-v2-on-android/
+Run an LLM chatbot with rtp-llm on Arm-based servers	https://learn.arm.com/learning-paths/servers-and-cloud-computing/rtp-llm/
+Run an optimized vision-language model from the Arm AI Portal on Android	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/ai-portal-mobile-vision-language/
+Run distributed inference with llama.cpp on Arm-based AWS Graviton4 instances	https://learn.arm.com/learning-paths/servers-and-cloud-computing/distributed-inference-with-llama-cpp/
+Run ERNIE-4.5 Mixture of Experts model on Armv9 with llama.cpp	https://learn.arm.com/learning-paths/cross-platform/ernie_moe_v9/
+Run image classification on an Alif Ensemble E8 DevKit using ExecuTorch and Ethos-U85	https://learn.arm.com/learning-paths/embedded-and-microcontrollers/alif-image-classification/
+Run Llama 3 on a Raspberry Pi 5 using ExecuTorch	https://learn.arm.com/learning-paths/embedded-and-microcontrollers/rpi-llama3/
+Run LLM inference on Android with KleidiAI, MediaPipe, and XNNPACK	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/kleidiai-on-android-with-mediapipe-and-xnnpack/
+Run optimized image classification models from the Arm AI Portal on Arm-powered Android devices	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/ai-portal-mobile-image-classification/
+Run optimized image-to-image models from the Arm AI Portal on Arm-powered Android devices	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/run-image-to-image-models-on-android/
+Run optimized LLMs from the Arm AI Portal on Arm Neoverse cloud instances	https://learn.arm.com/learning-paths/servers-and-cloud-computing/ai-portal-cloud-text-to-text/
+Run optimized object detection models from the Arm AI Portal on Arm-powered Android devices	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/ai-portal-mobile-object-detection/
+Run optimized text-to-speech models from the Arm AI Portal on Arm Neoverse cloud instances	https://learn.arm.com/learning-paths/servers-and-cloud-computing/ai-portal-text-to-speech/
+Run optimized text-to-text models from the Arm AI Portal on Arm-powered Android devices	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/run-text-to-text-models-on-android/
+Run optimized TinySD image generation from the Arm AI Portal on Arm-powered Android devices	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/ai-portal-tinysd-android/
+Run Phi-3 on Windows on Arm using ONNX Runtime	https://learn.arm.com/learning-paths/laptops-and-desktops/win_on_arm_build_onnxruntime/
+Run Text Classification with ThirdAI on Arm servers	https://learn.arm.com/learning-paths/servers-and-cloud-computing/thirdai-sentiment-analysis/
+Run Vision LLM inference on Android with KleidiAI and MNN	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/vision-llm-inference-on-android-with-kleidiai-and-mnn/
+Run vLLM inference with INT4 quantization on Arm servers	https://learn.arm.com/learning-paths/servers-and-cloud-computing/vllm-acceleration/
+Run vLLM inference with quantized models and benchmark on Arm servers	https://learn.arm.com/learning-paths/servers-and-cloud-computing/vllm-benchmark-quantisation/
+Train and deploy XGBoost models on Google Cloud C4A Axion VM	https://learn.arm.com/learning-paths/servers-and-cloud-computing/xgboost-on-axion/
+Train and evaluate NFRU models using Model Gym	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/model-training-gym-nfru/
+Transcribe speech with models from the Arm AI Portal on Android	https://learn.arm.com/learning-paths/mobile-graphics-and-gaming/ai-portal-audio-to-text/
+Visualize Ethos-U NPU performance with ExecuTorch on Arm FVPs	https://learn.arm.com/learning-paths/embedded-and-microcontrollers/visualizing-ethos-u-performance/

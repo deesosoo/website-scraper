@@ -1,0 +1,124 @@
+# Arm AI Portal scraper
+
+Saves the learning resources listed on the [Arm AI Portal "Code" page](https://developer.arm.com/ai/code) as Markdown files you can read offline: one file per item, named after its title.
+
+| Portal type | Script | Where the content comes from |
+| --- | --- | --- |
+| Learning paths (93) | `scrape_learning_paths.py` | learn.arm.com: every chapter of the path, merged into one file |
+| Code examples (28) | `scrape_code_examples.py` | The linked GitHub or GitLab repository: README / doc / notebook and a file list |
+| Containerized examples (4) | `build_containerized_examples.py` | The portal page (overview, compatible models, `topo clone` command) and the GitHub README |
+
+## Requirements
+
+- Python 3.9+
+- `pip install -r requirements.txt` (BeautifulSoup and markdownify)
+- Recommended: the [GitHub CLI](https://cli.github.com/), logged in with `gh auth login`. The code-example scripts use the GitHub API. Without `gh`, they make unauthenticated requests, which are limited to 60 per hour. You can also set a `GITHUB_TOKEN` environment variable instead.
+- A desktop browser (Chrome, Edge or Firefox) for the steps marked **browser** below.
+
+## Why some steps run in your browser
+
+`developer.arm.com` and `gitlab.arm.com` use bot protection that blocks scripts. `learn.arm.com`, GitHub and raw GitHub files don't. For the protected sites, the `browser/` folder has small snippets that you paste into the DevTools console (F12 → Console) while viewing the page. Each snippet downloads a file that the Python scripts then read. The snippets only read pages you already have open; they don't try to get around the protection.
+
+## Quick start
+
+The URL lists in `data/` were collected in December 2026, so you can run the first two steps straight away:
+
+```bash
+pip install -r requirements.txt
+
+# 1. Learning paths  ->  output/Learning Paths/*.md
+python scrape_learning_paths.py data/learning_paths.tsv "output/Learning Paths"
+
+# 2. Code examples  ->  output/Code Examples/*.md
+python scrape_code_examples.py data/code_examples.tsv "output/Code Examples" --gitlab-docs gitlab_docs.json
+```
+
+Leave out `--gitlab-docs` to skip the 9 GitLab-hosted examples. Their docs need step 2a below.
+
+## Step by step
+
+### 1. (Optional) Refresh the URL lists (browser)
+
+1. Open <https://developer.arm.com/ai/code> and tick one **Type** filter, such as *Learning paths* or *Code examples*.
+2. Paste [`browser/collect_listing.js`](browser/collect_listing.js) into the console. It goes through every results page and downloads `listing.tsv`.
+3. Save it as `data/learning_paths.tsv` or `data/code_examples.tsv`.
+
+The format is one item per line, `title<TAB>description<TAB>url`. `title<TAB>url` also works. Lines starting with `#` are ignored.
+
+### 2. Learning paths
+
+```bash
+python scrape_learning_paths.py data/learning_paths.tsv "output/Learning Paths"
+```
+
+- Reads the introduction page and every chapter in the left-hand menu, converts them to Markdown, and joins them in order. Each section starts with its source URL.
+- Code blocks keep their language. Links and images point to the full learn.arm.com URLs. The feedback and share sections are removed.
+- Some listing entries link to a chapter of a path that is already in the list. Those are reported as `DUP` and skipped.
+- Files that already exist are skipped. Add `--overwrite` to replace them.
+
+### 2a. GitLab docs for code examples (browser)
+
+1. Open any page on <https://gitlab.arm.com>, such as one of the URLs in the snippet.
+2. Paste [`browser/fetch_gitlab_docs.js`](browser/fetch_gitlab_docs.js) into the console. It downloads `gitlab_docs.json`.
+3. Move it into this folder.
+
+### 3. Code examples
+
+```bash
+python scrape_code_examples.py data/code_examples.tsv "output/Code Examples" --gitlab-docs gitlab_docs.json
+```
+
+For each example, the file has the portal description, the source link, and then:
+
+- **GitHub folder or repo:** a linked file list and the README (`.md`, `.adoc` or `.rst`). For folders, the README of each subfolder is added too.
+- **GitHub file:** the file itself. Jupyter notebooks are converted to Markdown, with text cells as prose and code cells as code blocks.
+- **GitLab:** the Markdown doc from `gitlab_docs.json`.
+- If a linked folder no longer exists, the repository's main README is used instead, with a note saying so.
+
+### 4. Containerized examples (browser + Python)
+
+1. Open each example page, wait for it to load, and paste [`browser/extract_containerized_example.js`](browser/extract_containerized_example.js) into the console:
+   - <https://developer.arm.com/ai/examples/composable-ai-perception-object-detection>
+   - <https://developer.arm.com/ai/examples/topo-executorch-image-classifier>
+   - <https://developer.arm.com/ai/examples/topo-onnx-text-generator>
+   - <https://developer.arm.com/ai/examples/topo-llama-web-ui>
+
+   Each run downloads `containerized.json` with **all** pages captured so far. Keep the last one.
+2. Build the Markdown:
+
+   ```bash
+   python build_containerized_examples.py containerized.json "output/Containerized Examples"
+   ```
+
+Each file has the overview, the compatible models (target device, task, size, format and description), the `topo clone` command for the portal's default model, and the repository's file list and README.
+
+## Output
+
+```
+output/
+├── Learning Paths/           # one .md per learning path
+├── Code Examples/            # one .md per code example
+└── Containerized Examples/   # one .md per containerized example
+```
+
+Characters that aren't allowed in file names, such as `:`, are replaced with `-`.
+
+## Files
+
+```
+common.py                          shared helpers: HTTP, GitHub API, notebook to Markdown, link fixing
+scrape_learning_paths.py           learning paths -> Markdown
+scrape_code_examples.py            code examples -> Markdown
+build_containerized_examples.py    containerized examples -> Markdown
+browser/collect_listing.js         export a portal listing to TSV
+browser/fetch_gitlab_docs.js       export GitLab docs to JSON
+browser/extract_containerized_example.js   capture a containerized example page to JSON
+data/learning_paths.tsv            URL list (December 2026)
+data/code_examples.tsv             URL list (December 2026)
+```
+
+## Notes
+
+- The scrapers depend on the current page layout. If Arm redesigns learn.arm.com or the portal, the HTML selectors in `scrape_learning_paths.py` (`lg:c-col-9`, `left-nav-pane`) or in the browser snippets may need updating.
+- The scripts pause briefly between requests. Please keep them polite.
+- The scraped content belongs to Arm and the respective repository owners and is covered by their licences. This repo contains only the tooling.
