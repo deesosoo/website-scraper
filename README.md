@@ -10,13 +10,14 @@ Turns websites into clean Markdown files you can read offline. It handles multi-
 
 ## Supported sources
 
-The scripts are currently set up for the [Arm AI Portal "Code" page](https://developer.arm.com/ai/code) and the sites it links to. The page selectors are listed under [Notes](#notes) if you want to adapt the scripts to another site.
+The scripts are currently set up for the [Arm AI Portal "Code" page](https://developer.arm.com/ai/code) and the sites it links to, and for the whole of [learn.arm.com](https://learn.arm.com/). The page selectors are listed under [Notes](#notes) if you want to adapt the scripts to another site.
 
 | Content type | Script | Where the content comes from |
 | --- | --- | --- |
 | Learning paths (93) | `scrape_learning_paths.py` | learn.arm.com: every chapter of the path, merged into one file |
 | Code examples (28) | `scrape_code_examples.py` | The linked GitHub or GitLab repository: README / doc / notebook and a file list |
 | Containerized examples (4) | `build_containerized_examples.py` | The portal page (overview, compatible models, `topo clone` command) and the GitHub README |
+| All of learn.arm.com | `scrape_learn_arm.py` | Learning paths filed by category and subject, as on the site, plus install guides, courses and insights |
 | Documentation (4) | `convert_arm_doc.py`, `page_to_markdown.py` | Multi-page Arm guides from support.arm.com, merged into one file in contents order, plus single pages such as blog posts and product pages |
 
 ## Requirements
@@ -45,6 +46,12 @@ python scrape_code_examples.py data/code_examples.tsv "output/Code Examples" --g
 ```
 
 Leave out `--gitlab-docs` to skip the 9 GitLab-hosted examples. Their docs need step 2a below.
+
+To save the whole of learn.arm.com instead, which needs no URL list:
+
+```bash
+python scrape_learn_arm.py output/learn.arm.com
+```
 
 ## Step by step
 
@@ -137,6 +144,47 @@ python page_to_markdown.py page.json "output/Documentation/ML SDK for Vulkan.md"
 - `--readme` adds a GitHub repository's README.
 - `--link-list` adds every link on the page. This helps when cards on the page hide their URLs.
 
+### 6. All of learn.arm.com
+
+```bash
+python scrape_learn_arm.py output/learn.arm.com
+```
+
+This saves everything on [learn.arm.com](https://learn.arm.com/), in folders that follow the site's own categories. It reads the listings straight from the site, so it needs no URL list or browser step.
+
+```
+output/learn.arm.com/
+├── Learning Paths/
+│   ├── _Index.md                                  every path, by category and subject
+│   ├── Servers and Cloud Computing/
+│   │   ├── AI-ML/<Title>.md                      every chapter merged into one file
+│   │   ├── Databases/<Title>.md
+│   │   └── ...
+│   ├── Laptops and Desktops/ ...
+│   ├── Mobile, Graphics, and Gaming/ ...
+│   ├── Automotive/ ...
+│   ├── Embedded and Microcontrollers/ ...
+│   └── Cross-Platform/ ...
+├── Install Guides/<Title>.md                      sub-guides merged in (Docker Desktop, Docker Engine, ...)
+├── Courses/<Course>/NN Module ... .md             one file per module, lessons in order
+└── Insights/<Area>.md                             overview and every question and answer
+```
+
+- **Learning paths** go in `<Category>/<Subject>/`, using the subject filter shown on each category page. Each file starts with its category, subject and skill level. The site lists some paths under more than one category (a Cross-Platform path may also appear under Laptops and Desktops). Those are downloaded once and copied into each folder where the site shows them.
+- **Install guides** are one flat A–Z list on the site, so they're one flat folder here.
+- **Courses**: each module is one file, with its numbered sections (1.1, 1.2, …) and every lesson.
+- **Insights**: one file per area (ExecuTorch, SME, SVE), with one heading per question.
+- The site has an AI section, but it's a filter over learning paths that are already in the category folders, so it doesn't get a folder of its own.
+
+Options:
+
+- `--only paths guides courses insights` runs just those sections.
+- `--limit N` saves only the first N items of each section, which is useful for a quick test.
+- `--workers N` sets how many pages are fetched at once. The default is 4.
+- `--overwrite` replaces files that already exist. Without it, existing files are skipped, so you can stop the script and run it again to carry on.
+
+A full run fetches about 3,000 pages, so start it and leave it running.
+
 ## Output
 
 ```
@@ -144,7 +192,8 @@ output/
 ├── Learning Paths/           # one .md per learning path
 ├── Code Examples/            # one .md per code example
 ├── Containerized Examples/   # one .md per containerized example
-└── Documentation/            # one .md per guide or page
+├── Documentation/            # one .md per guide or page
+└── learn.arm.com/            # the whole site, by category (see step 6)
 ```
 
 Characters that aren't allowed in file names, such as `:`, are replaced with `-`.
@@ -154,6 +203,7 @@ Characters that aren't allowed in file names, such as `:`, are replaced with `-`
 ```
 common.py                          shared helpers: HTTP, GitHub API, HTML and notebook to Markdown, link fixing
 scrape_learning_paths.py           learning paths -> Markdown
+scrape_learn_arm.py                all of learn.arm.com -> Markdown, by category and subject
 scrape_code_examples.py            code examples -> Markdown
 build_containerized_examples.py    containerized examples -> Markdown
 convert_arm_doc.py                 captured multi-page Arm guide -> one Markdown file
